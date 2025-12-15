@@ -61,6 +61,17 @@ class MenuActivity : AppCompatActivity() {
     
     override fun onResume() {
         super.onResume()
+        // Restaurar filtros guardados por si cambiaron en otra pantalla
+        anioSeleccionado = sessionManager.obtenerAnioSeleccionado()
+        mesSeleccionado = sessionManager.obtenerMesSeleccionado()
+        
+        // Actualizar los spinners para reflejar los valores guardados
+        val indexAnio = anios.indexOf(anioSeleccionado.toString())
+        if (indexAnio >= 0) {
+            binding.spinnerAnio.setSelection(indexAnio, false) // false para no disparar el listener
+        }
+        binding.spinnerMes.setSelection(mesSeleccionado - 1, false) // false para no disparar el listener
+        
         cargarDatos()
         cargarRecientes()
     }

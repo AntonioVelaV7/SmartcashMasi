@@ -38,16 +38,26 @@ class AnadirGastoActivity : AppCompatActivity() {
         repository = SmartCashRepository(this)
         sessionManager = SessionManager(this)
         
-        anio = intent.getIntExtra("anio", 2025)
-        mes = intent.getIntExtra("mes", 1)
+        // Obtener año y mes del filtro seleccionado
+        val anioFiltro = intent.getIntExtra("anio", -1)
+        val mesFiltro = intent.getIntExtra("mes", -1)
         
-        // Inicializar calendar con la fecha actual (fecha por defecto en el input)
-        calendar.timeInMillis = System.currentTimeMillis()
-        diaSeleccionado = calendar.get(Calendar.DAY_OF_MONTH)
-        anio = calendar.get(Calendar.YEAR)
-        mes = calendar.get(Calendar.MONTH) + 1
+        // Si se recibieron valores del filtro, usarlos; si no, usar fecha actual
+        if (anioFiltro != -1 && mesFiltro != -1) {
+            anio = anioFiltro
+            mes = mesFiltro
+            // Inicializar calendar con el año y mes del filtro seleccionado
+            calendar.set(anio, mes - 1, 1) // mes - 1 porque Calendar usa 0-11
+            diaSeleccionado = calendar.get(Calendar.DAY_OF_MONTH)
+        } else {
+            // Si no se recibieron valores, usar fecha actual
+            calendar.timeInMillis = System.currentTimeMillis()
+            diaSeleccionado = calendar.get(Calendar.DAY_OF_MONTH)
+            anio = calendar.get(Calendar.YEAR)
+            mes = calendar.get(Calendar.MONTH) + 1
+        }
         
-        // Establecer la fecha inicial en el campo con la fecha actual
+        // Establecer la fecha inicial en el campo
         val formato = SimpleDateFormat("dd/MM/yyyy", Locale("es", "PE"))
         binding.etFecha.setText(formato.format(calendar.time))
         
@@ -129,6 +139,25 @@ class AnadirGastoActivity : AppCompatActivity() {
             return
         }
         
+        // Extraer año y mes de la fecha seleccionada para asegurar que coincida con la fecha del campo
+        val formato = SimpleDateFormat("dd/MM/yyyy", Locale("es", "PE"))
+        val fechaSeleccionada = try {
+            formato.parse(fecha)
+        } catch (e: Exception) {
+            Toast.makeText(this, "Fecha inválida", Toast.LENGTH_SHORT).show()
+            return
+        }
+        
+        if (fechaSeleccionada == null) {
+            Toast.makeText(this, "Fecha inválida", Toast.LENGTH_SHORT).show()
+            return
+        }
+        
+        val calendarFecha = Calendar.getInstance()
+        calendarFecha.time = fechaSeleccionada
+        val mesFinal = calendarFecha.get(Calendar.MONTH) + 1
+        val anioFinal = calendarFecha.get(Calendar.YEAR)
+        
         lifecycleScope.launch {
             val usuarioId = sessionManager.obtenerUserId()
             val id = repository.agregarGasto(
@@ -137,8 +166,8 @@ class AnadirGastoActivity : AppCompatActivity() {
                 descripcion = descripcion,
                 monto = monto,
                 fecha = fecha,
-                mes = mes,
-                anio = anio
+                mes = mesFinal,
+                anio = anioFinal
             )
             
             if (id > 0) {
