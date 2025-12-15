@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_item_card"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="10dp"
+    android:paddingHorizontal="14dp"
+    android:layout_marginBottom="20dp"
+    android:elevation="4dp">
+
+    <!-- Icono de categoría -->
+    <FrameLayout
+        android:id="@+id/iconBackground"
+        android:layout_width="65dp"
+        android:layout_height="65dp"
+        android:background="@drawable/bg_icon_rounded">
+
+        <ImageView
+            android:id="@+id/ivIcono"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_salary" />
+    </FrameLayout>
+
+    <!-- Información -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="12dp">
+
+        <TextView
+            android:id="@+id/tvCategoria"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Salario"
+            android:textColor="@color/primary_dark"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvFecha"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="04/01/2025"
+            android:textColor="@color/text_gray"
+            android:textSize="12sp"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Monto -->
+    <TextView
+        android:id="@+id/tvMonto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="S/ 1,500.00"
+        android:textColor="@color/cat_salario"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- Botón Eliminar -->
+    <ImageButton
+        android:id="@+id/btnEliminar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@android:color/transparent"
+        android:src="@drawable/ic_delete_outline"
+        android:layout_marginStart="8dp"
+        android:contentDescription="Eliminar" />
+
+</LinearLayout>
+
+
+
+

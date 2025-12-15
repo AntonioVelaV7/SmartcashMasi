@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">SmartCash</string>
+    
+    <!-- Login -->
+    <string name="titulo_login">Iniciar Sesion</string>
+    <string name="label_usuario">Usuario</string>
+    <string name="hint_usuario">Ingrese su usuario</string>
+    <string name="label_contrasena">Contraseña</string>
+    <string name="hint_contrasena">Ingrese su contraseña</string>
+    <string name="btn_iniciar">Iniciar</string>
+    <string name="separador_o">o</string>
+    <string name="btn_registrate">Registrate</string>
+    
+    <!-- Registro -->
+    <string name="titulo_registro">Registrate</string>
+    <string name="label_nombre">Nombre</string>
+    <string name="hint_nombre">Ingrese un nombre</string>
+    <string name="hint_usuario_registro">Ingrese un usuario</string>
+    <string name="hint_contrasena_registro">Ingrese una contraseña</string>
+    <string name="btn_registrarse">Registrarse</string>
+    
+    <!-- Menú -->
+    <string name="bienvenido">Bienvenido</string>
+    <string name="saldo_total">Saldo Total</string>
+    <string name="ingreso_total">Ingreso Total</string>
+    <string name="gasto_total">Gasto Total</string>
+    <string name="btn_anadir">Añadir</string>
+    <string name="btn_historial">Historial</string>
+    <string name="label_anio">Año</string>
+    <string name="label_mes">Mes</string>
+    
+    <!-- Añadir Ingreso/Gasto -->
+    <string name="titulo_anadir_ingreso">Añadir Ingreso</string>
+    <string name="titulo_anadir_gasto">Añadir Gasto</string>
+    <string name="label_categoria">Categoría</string>
+    <string name="hint_monto">S/ 0.00</string>
+    <string name="hint_descripcion">Descripcion</string>
+    <string name="hint_fecha">Fecha</string>
+    
+    <!-- Categorías Ingreso -->
+    <string name="categoria_salario">Salario</string>
+    <string name="categoria_negocio">Negocio</string>
+    
+    <!-- Categorías Gasto -->
+    <string name="categoria_hogar">Hogar</string>
+    <string name="categoria_transporte">Transporte</string>
+    <string name="categoria_comida">Comida</string>
+    <string name="categoria_cuentas">Cuentas</string>
+    
+    <!-- Historial -->
+    <string name="titulo_historial_ingresos">Historial de Ingresos</string>
+    <string name="titulo_historial_gastos">Historial de Gastos</string>
+    <string name="btn_filtrar">Filtrar</string>
+    <string name="btn_estadisticas">Estadisticas</string>
+    
+    <!-- Estadísticas -->
+    <string name="titulo_estadisticas">Estadisticas</string>
+    
+    <!-- Ajustes -->
+    <string name="titulo_ajustes">Ajustes</string>
+    <string name="btn_cerrar_sesion">Cerrar Sesion</string>
+    
+    <!-- Meses -->
+    <string name="mes_enero">Enero</string>
+    <string name="mes_febrero">Febrero</string>
+    <string name="mes_marzo">Marzo</string>
+    <string name="mes_abril">Abril</string>
+    <string name="mes_mayo">Mayo</string>
+    <string name="mes_junio">Junio</string>
+    <string name="mes_julio">Julio</string>
+    <string name="mes_agosto">Agosto</string>
+    <string name="mes_septiembre">Septiembre</string>
+    <string name="mes_octubre">Octubre</string>
+    <string name="mes_noviembre">Noviembre</string>
+    <string name="mes_diciembre">Diciembre</string>
+    
+    <!-- Mensajes -->
+    <string name="error_campos_vacios">Por favor complete todos los campos</string>
+    <string name="error_credenciales">Usuario o contraseña incorrectos</string>
+    <string name="error_usuario_existe">El usuario ya existe</string>
+    <string name="registro_exitoso">Registro exitoso</string>
+    <string name="ingreso_agregado">Ingreso agregado correctamente</string>
+    <string name="gasto_agregado">Gasto agregado correctamente</string>
+    <string name="error_monto_invalido">Ingrese un monto válido</string>
+    <string name="sin_datos">No hay datos para mostrar</string>
+</resources>

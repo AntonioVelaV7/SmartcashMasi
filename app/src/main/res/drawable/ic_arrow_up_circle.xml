@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Círculo verde claro de fondo (ingreso) -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/cat_salario_light"/>
+            <size android:width="28dp" android:height="28dp"/>
+        </shape>
+    </item>
+    <!-- Flecha verde oscura -->
+    <item
+        android:drawable="@drawable/ic_arrow_up_green"
+        android:top="6dp"
+        android:bottom="6dp"
+        android:left="6dp"
+        android:right="6dp"/>
+</layer-list>
